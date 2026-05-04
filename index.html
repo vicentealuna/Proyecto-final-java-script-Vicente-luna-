@@ -1,43 +1,275 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proyecto_Final_Vicente_Luna</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ST-MAS Store</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome (iconos) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <!-- Header & Navigation -->
     <header>
-        <div>
-            <img src="" alt="">
+      <div class="nav-container">
+        <a href="#" class="logo" onclick="navigateTo('home')">
+          <!-- <i class="fa-solid fa-helmet-safety"></i> ST-MAS <span>Store</span> -->
+          <img src="/images/logo.png" alt="Logo ST-MAS Store" />
+        </a>
+        <div class="nav-actions">
+          <div class="theme-btn-container">
+            <button
+              id="btn-theme-light"
+              class="icon-btn active"
+              aria-label="Cambiar tema a claro"
+              onclick="changeTheme('btn-theme-light', 'light')"
+            >
+              <i class="fa-solid fa-sun"></i>
+            </button>
+
+            <button
+              id="btn-theme-dark"
+              class="icon-btn"
+              aria-label="Cambiar tema a oscuro"
+              onclick="changeTheme('btn-theme-dark', 'dark')"
+            >
+              <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button
+              id="btn-theme-safety"
+              class="icon-btn"
+              aria-label="Cambiar tema a safety"
+              onclick="changeTheme('btn-theme-safety', 'safety')"
+            >
+              <i class="fa-solid fa-helmet-safety"></i>
+            </button>
+          </div>
+
+          <button id="cart-btn" class="icon-btn" aria-label="Ver carrito">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cart-badge" class="cart-badge">0</span>
+          </button>
         </div>
-        <input type="text" placeholder="Escribe aquí lo que buscas">
-        <nav class="menu_general">
-            <ul>
-                <li>ejemplo1</li>
-                <li>ejemplo2</li>
-                <li>ejemplo3</li>
-                <li>ejemplo4</li>
-            </ul>
-        </nav>
-        <select class="menu_temas">
-            <ul>
-                <option>ligth</option>
-                <option>dark</option>
-                <option>other</option>
-            </ul>
-        </select>
+      </div>
     </header>
-    <main>
-        <h1>Productos</h1>
-        <div></div>
-        <aside>
-            <div>
-                hola
+
+    <main class="main-content">
+      <!-- VISTA: INICIO -->
+      <div id="view-home" class="view active">
+        <section class="hero">
+          <h1>Tu seguridad en nuestras manos</h1>
+          <p>La seguridad no es individual, es un tema de todos.</p>
+        </section>
+
+        <!-- Carrusel de Tendencias -->
+        <section class="store-container">
+          <h2 class="section-title">
+            <i class="fa-solid fa-fire"></i> Tendencias
+          </h2>
+          <div class="carousel-wrapper">
+            <button
+              class="carousel-btn prev-btn"
+              id="carousel-prev"
+              aria-label="Anterior"
+            >
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <div class="carousel-container" id="carousel-container">
+              <!-- Los articulos en tendencia se renderizan aquí -->
             </div>
-        </aside>
+            <button
+              class="carousel-btn next-btn"
+              id="carousel-next"
+              aria-label="Siguiente"
+            >
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- Todos los articulos con buscador -->
+        <section class="store-container">
+          <div class="section-header">
+            <h2 class="section-title">
+              <i class="fa-solid fa-helmet-safety"></i> Todos los Articulos
+            </h2>
+            <div class="search-bar">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Buscar por nombre o descripción..."
+                oninput="fillItemsGrid(event.target.value)"
+              />
+            </div>
+          </div>
+
+          <div class="items-grid" id="items-grid">
+            <!-- Los articulos se renderizan aquí -->
+          </div>
+        </section>
+      </div>
+
+      <!-- VISTA: terminos y condiciones -->
+      <div id="view-terms-conditions" class="view">
+        <article class="terms-container">
+          <h2>Términos y Condiciones</h2>
+          <p class="muted">Última actualización: 4 de mayo de 2026</p>
+
+          <section>
+            <h3>1. Introducción</h3>
+            <p>
+              Bienvenido a ST-MAS Store. Esta página de Términos y Condiciones
+              describe las reglas y directrices para el uso de este sitio web.
+            </p>
+          </section>
+
+          <section>
+            <h3>2. Propósito educativo</h3>
+            <p>
+              Este sitio forma parte de un proyecto desarrollado para una clase
+              de programación. Su finalidad es demostrativa y educativa: mostrar
+              estructuras de HTML, CSS y JavaScript, y simular la experiencia de
+              una tienda en línea.
+            </p>
+          </section>
+
+          <section>
+            <h3>3. Contenido y propiedad intelectual</h3>
+            <p>
+              Los textos, imágenes y código incluidos en este proyecto son
+              utilizados con fines educativos. El material puede ser de creación
+              propia o tomado de recursos libres; no constituyen una oferta
+              comercial real.
+            </p>
+          </section>
+
+          <section>
+            <h3>4. Limitación de responsabilidad</h3>
+            <p>
+              El sitio se ofrece "tal cual" para fines de aprendizaje. No
+              garantizamos la precisión, integridad ni disponibilidad del
+              contenido. No asumimos responsabilidad por decisiones basadas en
+              la información mostrada aquí.
+            </p>
+          </section>
+
+          <section>
+            <h3>5. Uso aceptable</h3>
+            <p>
+              Usted acepta usar este sitio únicamente con fines educativos o de
+              prueba. Está prohibido intentar acceder de manera no autorizada a
+              sistemas, alterar contenido o reutilizar recursos del proyecto sin
+              permiso.
+            </p>
+          </section>
+
+          <section>
+            <h3>6. Contacto</h3>
+            <p>
+              Si tienes dudas sobre este proyecto o su contenido, contacta al
+              autor del proyecto (docente o alumno responsable) a través de los
+              canales del curso.
+            </p>
+          </section>
+
+          <div class="terms-actions">
+            <button class="primary-btn" onclick="navigateTo('home')">
+              Volver al inicio
+            </button>
+          </div>
+        </article>
+      </div>
     </main>
-    
-</body>
-<script src="script.js"></script>
+
+    <!-- Modal -->
+    <div
+      class="modal-overlay"
+      id="item-modal-overlay"
+      onclick="closeItemModal()"
+    ></div>
+    <div class="item-modal" id="item-modal">
+      <button
+        class="close-modal"
+        id="close-item-modal"
+        onclick="closeItemModal()"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="item-detail-container" id="item-detail-container">
+        <!-- El detalle del articulo se renderiza aquí -->
+      </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-sidebar" id="cart-sidebar">
+      <div class="cart-header">
+        <h2><i class="fa-solid fa-cart-shopping"></i> Tu Carrito</h2>
+        <button class="close-cart" id="close-cart">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="cart-items" id="cart-items">
+        <!-- Los items del carrito se renderizan aquí -->
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-price">
+          <span>SubTotal:</span>
+          <span id="cart-subtotal-price">$0.00</span>
+        </div>
+        <div class="cart-price">
+          <span>Impuestos:</span>
+          <span id="cart-tax-price">$0.00</span>
+        </div>
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cart-total-price">$0.00</span>
+        </div>
+        <button class="checkout-btn" id="checkout-btn" onclick="process()">
+          Procesar Pago <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Floating action button to page top -->
+    <button
+      id="floating-action-btn"
+      class="icon-btn floating-action-btn"
+      onclick="scrollToTop()"
+    >
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 ST-MAS Store. Todos los derechos reservados.</p>
+      <div class="footer-links">
+        <button
+          class="icon-text-btn"
+          onclick="navigateTo('terms-conditions')"
+          aria-label="Historial de Órdenes"
+        >
+          <span class="hide-mobile">Terminos y Condiciones</span>
+        </button>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
 </html>
